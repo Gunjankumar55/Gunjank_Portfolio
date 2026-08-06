@@ -6,7 +6,7 @@ const categories = {
       title: "AgrowAssist",
       desc: "An AI-powered agricultural assistance platform with crop recommendations, interactive analytics using BI and an offline-capable mobile app including leaf disease detection, fruit classification and fruit health analysis.",
       github:
-        "https://github.com/Gunjankumar55/Agroassist---Smart-Crop-Recommendation-using-ML",
+        "https://github.com/Gunjankumar55/AgrowAssist-Web",
       image: "/projects/1.png",
       tags: ["Python", "Pandas", "Flask", "Power BI", "TensorFlow Lite"],
       cardBg: "#e6f4ec",
