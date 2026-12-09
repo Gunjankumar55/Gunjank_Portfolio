@@ -581,7 +581,7 @@ export default function Hero({
           className="mt-10 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center items-center w-full"
         >
           <a
-            href="https://gunjankumar55.github.io/resume/"
+            href="/GunjanC.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block px-5 sm:px-8 py-3 sm:py-4 bg-brand-red text-brand-bg font-display font-extrabold text-base sm:text-lg border-3 border-brand-dark neo-shadow uppercase tracking-wider transition-all duration-150 hover:translate-x-[-3px] hover:translate-y-[-3px] hover:shadow-[7px_7px_0px_0px_rgba(24,33,37,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none w-full sm:w-auto text-center"
