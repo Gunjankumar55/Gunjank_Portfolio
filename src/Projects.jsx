@@ -3,6 +3,15 @@ import { motion } from "framer-motion";
 const categories = {
   "Featured Projects": [
     {
+      title: "FairHire AI",
+      desc: "A responsible, evidence-grounded recruitment screening assistant built with a RAG pipeline and a six-node LangGraph workflow. It parses resumes, retrieves cited candidate evidence, runs bias-aware Gemini assessments and pauses at a real human-in-the-loop review before any shortlist or rejection decision is made.",
+      github: "https://github.com/Gunjankumar55/FairHire-AI",
+      image: "/projects/fairhire.svg",
+      tags: ["React", "FastAPI", "LangGraph", "RAG", "Gemini", "ChromaDB"],
+      cardBg: "#dfe9ff",
+      thumbBg: "#dfe9ff",
+    },
+    {
       title: "AgrowAssist",
       desc: "An AI-powered agricultural assistance platform with crop recommendations, interactive analytics using BI and an offline-capable mobile app including leaf disease detection, fruit classification and fruit health analysis.",
       github:
