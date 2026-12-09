@@ -1,5 +1,80 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { GraduationCap, BookOpen, Github, User } from "lucide-react";
+
+function StatImage({ src, alt, className = "" }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+  return (
+    <img
+      loading="lazy"
+      src={src}
+      alt={alt}
+      className={className}
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
+function GithubStatsPanel({ username }) {
+  const [failed, setFailed] = useState(false);
+  const profileUrl = `https://github.com/${username}`;
+  const base = "https://github-profile-summary-cards.vercel.app/api/cards";
+  const summary = `${base}/profile-details?username=${encodeURIComponent(username)}&theme=github_dark`;
+  const stats = `${base}/stats?username=${encodeURIComponent(username)}&theme=github_dark`;
+  const languages = `${base}/most-commit-language?username=${encodeURIComponent(username)}&theme=github_dark`;
+  const streak = `https://github-readme-streak-stats.herokuapp.com?user=${encodeURIComponent(
+    username,
+  )}&theme=dark&background=182125&border=182125&stroke=E0A0A1&ring=EB4E63&fire=EB4E63&currStreakLabel=E0A0A1&sideLabels=FBFAF7&dates=908571&currStreakNum=FBFAF7&sideNums=FBFAF7`;
+
+  return (
+    <div className="border-2 border-brand-dark p-2 bg-[#0d1117] neo-shadow-sm overflow-hidden hover:scale-[1.01] transition-transform duration-150">
+      {failed ? (
+        <div className="flex flex-col items-center justify-center gap-3 px-4 py-10 text-center">
+          <Github size={32} className="text-brand-rose" />
+          <p className="text-sm font-bold text-brand-bg">
+            GitHub stats are unavailable right now.
+          </p>
+          <a
+            href={profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block bg-brand-rose text-brand-dark border-2 border-brand-dark px-3 py-1.5 text-xs font-display font-extrabold uppercase tracking-wider hover:bg-brand-bg transition-colors"
+          >
+            View my GitHub profile
+          </a>
+        </div>
+      ) : (
+        <img
+          loading="lazy"
+          className="w-full h-auto"
+          alt={`GitHub profile summary for ${username}`}
+          src={summary}
+          onError={() => setFailed(true)}
+        />
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+        <StatImage
+          src={stats}
+          alt={`GitHub repository stats for ${username}`}
+          className="w-full h-auto"
+        />
+        <StatImage
+          src={languages}
+          alt={`Most used programming language for ${username}`}
+          className="w-full h-auto"
+        />
+      </div>
+
+      <StatImage
+        src={streak}
+        alt={`GitHub contribution streak for ${username}`}
+        className="w-full h-auto mt-2"
+      />
+    </div>
+  );
+}
 
 // Retro Window Component
 function NeoWindow({ title, icon: Icon, children, headerBg = "bg-brand-dark", textCol = "text-brand-bg", onClick }) {
@@ -38,7 +113,6 @@ export default function AboutMe({
   leetcodeUsername = "gunjankumar55",
   theme = "tokyonight",
 }) {
-  const statCardBase = `https://awesome-github-stats.azurewebsites.net`;
   const leetCodeBase = `https://leetcard.jacoblin.cool`;
 
   return (
@@ -92,11 +166,14 @@ export default function AboutMe({
     <span className="inline-block px-2.5 py-1 bg-brand-dark text-brand-bg text-xs font-display uppercase tracking-wider rotate-[-1deg] border-2 border-brand-dark">
       Incoming System Engineer @ TCS
     </span>
+    <span className="inline-block px-2.5 py-1 bg-brand-rose text-brand-dark text-xs font-display uppercase tracking-wider rotate-[1deg] border-2 border-brand-dark">
+      Azure AI-900 Certified
+    </span>
   </div>
 
   <p className="mt-4 text-base md:text-lg leading-relaxed text-brand-dark/80">
-    I enjoy building practical software, exploring machine learning and cloud
-    technologies and continuously picking up new tools along the way. My
+    I enjoy building practical software, exploring machine learning, GenAI and
+    cloud technologies and continuously picking up new tools along the way. My
     goal is simple {" "}
     <span className="font-bold text-brand-dark">
       build things that are useful, scalable and make a real difference.
@@ -161,14 +238,7 @@ export default function AboutMe({
               textCol="text-brand-bg"
               onClick={() => window.open(`https://github.com/${githubUsername}`, "_blank")}
             >
-              <div className="border-2 border-brand-dark p-2 bg-[#182125] neo-shadow-sm overflow-hidden hover:scale-[1.01] transition-transform duration-150">
-                <img
-                  loading="lazy"
-                  className="w-full h-auto object-cover"
-                  alt={`GitHub stats card for ${githubUsername}`}
-                  src={`${statCardBase}/user-stats/${githubUsername}?cardType=github&theme=dark&fontFamily=Mandali&preferLogin=false&Border=000000`}
-                />
-              </div>
+              <GithubStatsPanel username={githubUsername} />
               <div className="mt-3 text-right">
                 <span className="text-xs font-bold uppercase tracking-wider text-black bg-brand-rose px-2.5 py-1 border border-brand-dark">
                   Click to visit github

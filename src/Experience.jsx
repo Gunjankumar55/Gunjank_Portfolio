@@ -15,6 +15,15 @@ const experiences = [
 
 const certifications = [
   {
+    title: "AI-900: Microsoft Azure AI Fundamentals",
+    image: "/certs/ai-900.png",
+    links: [
+      "https://drive.google.com/file/d/14CCCWbTKKLhC87BQ0MbBOnhHlHtWC0ag/view?usp=sharing",
+    ],
+    skills:
+      "Azure AI Services · Machine Learning · Computer Vision · NLP · Generative AI",
+  },
+  {
     title: "AWS Academy Cloud Architecting",
     image: "/certs/aws.png",
     links: ["https://www.credly.com/go/Sq9GMxP2"],
